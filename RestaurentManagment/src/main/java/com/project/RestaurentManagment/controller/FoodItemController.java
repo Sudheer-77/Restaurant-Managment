@@ -2,6 +2,7 @@ package com.project.RestaurentManagment.controller;
 
 import java.util.List;
 
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -14,7 +15,8 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.project.RestaurentManagment.model.FoodItems;
 import com.project.RestaurentManagment.repo.FoodItemsRepo;
-
+import org.springframework.web.bind.annotation.CrossOrigin;
+@CrossOrigin(origins = "http://localhost:5173")
 @RestController
 @RequestMapping
 public class FoodItemController {
@@ -25,6 +27,10 @@ public class FoodItemController {
 	FoodItems createFood(@RequestBody FoodItems foodItem) {
 		return foodItemRepo.save(foodItem);
 
+	}
+	@GetMapping
+	public String home() {
+	    return "Restaurant Management Application is Running!";
 	}
 
 	@GetMapping("getaAllFoodItems")
@@ -49,7 +55,10 @@ public class FoodItemController {
 	}
 	
 	@DeleteMapping("/deleteFoodItems/{id}")
-	String deleeFoodItems(@PathVariable Integer id) {
-		return "Successfully deleted food items by foodItem id: " + id;
+	String deleteFoodItems(@PathVariable Integer id) {
+
+	    foodItemRepo.deleteById(id);
+
+	    return "Successfully deleted food item with id: " + id;
 	}
 }
